@@ -1,0 +1,432 @@
+/* css/gamer.css
+   Theme "Gamer Girl" — neon pastel kiểu HUD game: hồng, tím lavender, xanh cyan.
+   Mọi rule nằm dưới html.gamer (bật bằng ?theme=gamer, hoặc đặt everydayTheme
+   trong <head>), nên khi không bật thì file này không đụng gì tới giao diện gốc. */
+
+html.gamer {
+    --bg-dark: #140a26;
+    --bg-light: #2b0f40;
+    --glass-bg: rgba(255, 120, 230, 0.07);
+    --glass-border: rgba(255, 120, 230, 0.32);
+    --glass-hover: rgba(255, 79, 216, 0.18);
+    --text-main: #fff0fb;
+    --neon-pink: #ff4fd8;
+    --neon-lilac: #b98cff;
+    --neon-cyan: #5ef2ff;
+    --neon-mint: #7dffb2;
+    --neon-coin: #ffe066;
+    --spotlight-color: rgba(255, 79, 216, 0.1);
+    --pixel-font: 'Press Start 2P', 'Montserrat', monospace;
+}
+
+/* --- Nền & con trỏ ------------------------------------------------------- */
+
+html.gamer body {
+    background:
+        radial-gradient(ellipse at 50% 105%, rgba(255, 79, 216, 0.28), transparent 55%),
+        radial-gradient(ellipse at 15% 0%, rgba(94, 242, 255, 0.12), transparent 45%),
+        linear-gradient(180deg, var(--bg-dark) 0%, var(--bg-light) 100%);
+    background-attachment: fixed;
+
+    /* Mũi tên kiểu game, màu hồng viền trắng */
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28' shape-rendering='crispEdges'%3E%3Cpath d='M3 2L3 22L8 17L12 26L15.5 24.5L11.5 15.5L18 15.5Z' fill='%23ff4fd8' stroke='%23ffffff' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") 3 2, auto;
+}
+
+/* Trái tim pixel khi rê lên thứ bấm được */
+html.gamer a,
+html.gamer button,
+html.gamer .link-btn,
+html.gamer #btn-donate,
+html.gamer .avatar-wrapper.has-photos,
+html.gamer .music-seek,
+html.gamer .bunny-runner {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='27' height='24' viewBox='0 0 9 8' shape-rendering='crispEdges'%3E%3Cpath fill='%23ff4fd8' d='M1 0h2v1h-2zM6 0h2v1h-2zM0 1h4v1h-4zM5 1h4v1h-4zM0 2h9v2h-9zM1 4h7v1h-7zM2 5h5v1h-5zM3 6h3v1h-3zM4 7h1v1h-1z'/%3E%3Cpath fill='%23ffffff' d='M1 1h1v1h-1z'/%3E%3C/svg%3E") 13 12, pointer;
+}
+
+/* --- Chữ ------------------------------------------------------------------ */
+
+html.gamer .title {
+    font-family: var(--pixel-font);
+    font-size: 1rem;
+    letter-spacing: 2px;
+    color: var(--neon-pink);
+    text-shadow: 0 0 6px rgba(255, 79, 216, 0.9), 0 0 18px rgba(255, 79, 216, 0.5);
+    margin-bottom: 14px;
+}
+
+html.gamer .subtitle {
+    color: #fff;
+    text-shadow: 0 0 8px rgba(94, 242, 255, 0.9), 0 0 24px rgba(185, 140, 255, 0.6);
+}
+
+html.gamer .tagline {
+    color: var(--neon-lilac);
+}
+
+html.gamer .talks-text {
+    font-family: var(--pixel-font);
+    font-size: 0.65rem;
+    letter-spacing: 3px;
+    color: var(--neon-cyan);
+    text-shadow: 0 0 8px rgba(94, 242, 255, 0.7);
+}
+
+html.gamer .kaomoji {
+    color: var(--neon-pink);
+}
+
+/* --- Màn loading ---------------------------------------------------------- */
+
+html.gamer .entrance-logo {
+    border-color: var(--neon-pink);
+    box-shadow: 0 0 16px rgba(255, 79, 216, 0.85), 0 0 40px rgba(94, 242, 255, 0.35);
+}
+
+/* "Bunny sly" được tô đầy bằng dải neon hồng → tím → cyan */
+html.gamer .loading-text {
+    -webkit-text-stroke-color: rgba(255, 79, 216, 0.85);
+}
+
+html.gamer .loading-text::before {
+    color: transparent;
+    background: linear-gradient(90deg, var(--neon-pink), var(--neon-lilac), var(--neon-cyan));
+    -webkit-background-clip: text;
+    background-clip: text;
+    text-shadow: none;
+    filter: drop-shadow(0 0 10px rgba(255, 79, 216, 0.6));
+}
+
+/* "PRESS START ♡" nhấp nháy như màn hình chờ của game */
+html.gamer .entrance-hint {
+    font-family: var(--pixel-font);
+    font-size: 0.6rem;
+    letter-spacing: 1px;
+    color: var(--neon-cyan);
+    animation: entrance-hint-in 0.6s ease 0.4s both, gamer-blink 1s steps(2) 1s infinite;
+}
+
+@keyframes gamer-blink {
+    50% { opacity: 0.15; }
+}
+
+/* --- Avatar: khung ngắm HUD 4 góc + vạch quét màn hình ------------------- */
+
+html.gamer .avatar-wrapper {
+    box-shadow: 0 0 0 1px rgba(255, 79, 216, 0.5), 0 0 26px rgba(255, 79, 216, 0.45), 0 0 60px rgba(94, 242, 255, 0.18);
+}
+
+html.gamer .avatar-wrapper img {
+    border-color: rgba(255, 79, 216, 0.6);
+}
+
+/* Vạch quét mờ kiểu màn hình CRT */
+html.gamer .avatar-wrapper::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    transform: translateZ(44px);
+    background: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.05) 0 1px, transparent 1px 3px);
+    mix-blend-mode: overlay;
+}
+
+/* 4 góc khung ngắm: góc trên màu cyan, góc dưới màu hồng */
+html.gamer .avatar-wrapper::after {
+    --c1: var(--neon-cyan);
+    --c2: var(--neon-pink);
+    content: "";
+    position: absolute;
+    inset: 10px;
+    z-index: 2;
+    pointer-events: none;
+    transform: translateZ(46px);
+    filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.5));
+    background:
+        linear-gradient(var(--c1), var(--c1)) top left / 26px 3px no-repeat,
+        linear-gradient(var(--c1), var(--c1)) top left / 3px 26px no-repeat,
+        linear-gradient(var(--c1), var(--c1)) top right / 26px 3px no-repeat,
+        linear-gradient(var(--c1), var(--c1)) top right / 3px 26px no-repeat,
+        linear-gradient(var(--c2), var(--c2)) bottom left / 26px 3px no-repeat,
+        linear-gradient(var(--c2), var(--c2)) bottom left / 3px 26px no-repeat,
+        linear-gradient(var(--c2), var(--c2)) bottom right / 26px 3px no-repeat,
+        linear-gradient(var(--c2), var(--c2)) bottom right / 3px 26px no-repeat;
+}
+
+/* --- Thẻ nhân vật HP / MP / XP (JS chèn dưới tagline) --------------------- */
+
+.gamer-hud {
+    position: relative;
+    width: min(340px, 100%);
+    margin: -6px auto 26px;
+    padding: 14px 16px 12px;
+    text-align: left;
+    border-radius: 6px;
+    background: rgba(20, 8, 36, 0.55);
+    border: 1px solid rgba(255, 79, 216, 0.35);
+    box-shadow: 0 0 22px rgba(255, 79, 216, 0.18), inset 0 0 18px rgba(94, 242, 255, 0.06);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+/* Góc khung cyan giống HUD trong game */
+.gamer-hud::before {
+    content: "";
+    position: absolute;
+    inset: -5px;
+    pointer-events: none;
+    background:
+        linear-gradient(var(--neon-cyan), var(--neon-cyan)) top left / 18px 2px no-repeat,
+        linear-gradient(var(--neon-cyan), var(--neon-cyan)) top left / 2px 18px no-repeat,
+        linear-gradient(var(--neon-cyan), var(--neon-cyan)) bottom right / 18px 2px no-repeat,
+        linear-gradient(var(--neon-cyan), var(--neon-cyan)) bottom right / 2px 18px no-repeat;
+    filter: drop-shadow(0 0 4px var(--neon-cyan));
+}
+
+.hud-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+    font-family: var(--pixel-font);
+}
+
+.hud-name {
+    font-size: 0.75rem;
+    color: var(--neon-pink);
+    text-shadow: 0 0 8px rgba(255, 79, 216, 0.8);
+}
+
+.hud-class {
+    font-size: 0.5rem;
+    letter-spacing: 1px;
+    color: var(--neon-lilac);
+    white-space: nowrap;
+}
+
+.hud-bar {
+    display: grid;
+    grid-template-columns: 26px 1fr 54px;
+    align-items: center;
+    gap: 8px;
+    margin-top: 7px;
+    font-family: var(--pixel-font);
+    font-size: 0.5rem;
+    color: rgba(255, 240, 251, 0.75);
+}
+
+.hud-bar .track {
+    position: relative;
+    height: 8px;
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+    overflow: hidden;
+}
+
+/* Thanh đầy dần khi thẻ hiện ra (JS gắn .fade-in), có vạch chia ô kiểu pixel */
+.hud-bar .fill {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 0;
+    border-radius: 2px;
+    background:
+        repeating-linear-gradient(90deg, transparent 0 9px, rgba(0, 0, 0, 0.25) 9px 10px),
+        linear-gradient(90deg, var(--bar-from), var(--bar-to));
+    box-shadow: 0 0 10px var(--bar-to);
+    transition: width 1.2s cubic-bezier(0.25, 1, 0.5, 1) 0.3s;
+}
+
+.gamer-hud.fade-in .hud-bar .fill,
+html:not(.js) .hud-bar .fill {
+    width: var(--value);
+}
+
+.hud-bar.hp { --bar-from: #ff7ab8; --bar-to: var(--neon-pink); }
+.hud-bar.mp { --bar-from: #8fd3ff; --bar-to: var(--neon-lilac); }
+.hud-bar.xp { --bar-from: var(--neon-mint); --bar-to: var(--neon-coin); }
+
+.hud-bar .num {
+    text-align: right;
+    color: var(--bar-to);
+    white-space: nowrap;
+}
+
+/* Ẩn / hiện dần giống các phần khác của trang */
+.js .gamer-hud {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s cubic-bezier(0.25, 0.8, 0.25, 1), transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.js .gamer-hud.fade-in {
+    opacity: 1;
+    transform: none;
+}
+
+/* --- Nút link: khung menu game, rê chuột thì hiện tim ♥ ------------------ */
+
+html.gamer .link-btn {
+    border-radius: 6px;
+    border: 1px solid rgba(255, 79, 216, 0.35);
+    background: linear-gradient(90deg, rgba(255, 79, 216, 0.08), rgba(94, 242, 255, 0.05));
+}
+
+html.gamer .link-btn i {
+    color: var(--neon-cyan);
+    filter: drop-shadow(0 0 6px rgba(94, 242, 255, 0.6));
+}
+
+html.gamer .link-btn:hover {
+    border-color: var(--neon-pink);
+    background: linear-gradient(90deg, rgba(255, 79, 216, 0.22), rgba(185, 140, 255, 0.12));
+    box-shadow: 0 0 0 1px rgba(255, 79, 216, 0.4), 0 0 22px rgba(255, 79, 216, 0.35);
+    text-shadow: 0 0 8px rgba(255, 79, 216, 0.8);
+}
+
+html.gamer .link-btn:not(#btn-donate)::after {
+    content: "♥";
+    position: absolute;
+    right: 22px;
+    top: 50%;
+    color: var(--neon-pink);
+    font-size: 1rem;
+    text-shadow: 0 0 8px var(--neon-pink);
+    transform: translateY(-50%) translateZ(30px) scale(0);
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+html.gamer .link-btn:not(#btn-donate):hover::after {
+    transform: translateY(-50%) translateZ(30px) scale(1);
+}
+
+/* --- Nút donate: viền neon hồng → tím → cyan ---------------------------- */
+
+html.gamer #btn-donate::before {
+    background: conic-gradient(from 0deg, transparent 50%, var(--neon-cyan) 68%, var(--neon-lilac) 84%, var(--neon-pink) 100%);
+}
+
+html.gamer #btn-donate::after {
+    background: #1d0c30;
+    border-radius: 4px;
+}
+
+html.gamer #btn-donate:hover {
+    box-shadow: 0 10px 30px rgba(255, 79, 216, 0.45), 0 0 22px rgba(94, 242, 255, 0.3) !important;
+}
+
+html.gamer #btn-donate:hover::after {
+    background: #2b1145;
+}
+
+html.gamer .donate-card {
+    border-radius: 8px;
+}
+
+/* --- Trình phát nhạc: số đếm kiểu pixel --------------------------------- */
+
+html.gamer .music-player.expanded {
+    border-color: rgba(255, 79, 216, 0.45);
+    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.45), 0 0 18px rgba(255, 79, 216, 0.25);
+}
+
+html.gamer .music-times {
+    font-family: var(--pixel-font);
+    font-size: 0.5rem;
+}
+
+html.gamer .lang-switch button {
+    font-family: var(--pixel-font);
+    font-size: 0.5rem;
+}
+
+/* --- Thỏ chạy: nón nâu → nón hồng ---------------------------------------- */
+
+html.gamer .bunny-runner {
+    filter: hue-rotate(290deg) saturate(2.2) brightness(1.1) drop-shadow(0 0 6px rgba(255, 79, 216, 0.6));
+}
+
+/* --- Lưới synthwave, chữ game trôi, tay cầm (JS tạo các phần tử này) ---- */
+
+.gamer-grid {
+    position: fixed;
+    left: -50%;
+    right: -50%;
+    bottom: 0;
+    height: 38vh;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+        linear-gradient(rgba(255, 79, 216, 0.45) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 79, 216, 0.45) 1px, transparent 1px);
+    background-size: 46px 46px;
+    transform: perspective(260px) rotateX(62deg);
+    transform-origin: bottom;
+    -webkit-mask-image: linear-gradient(to top, #000 10%, transparent 90%);
+    mask-image: linear-gradient(to top, #000 10%, transparent 90%);
+    animation: gamer-grid-run 2.4s linear infinite;
+}
+
+@keyframes gamer-grid-run {
+    to { background-position: 0 46px; }
+}
+
+.gamer-float {
+    position: fixed;
+    z-index: -1;
+    pointer-events: none;
+    font-family: var(--pixel-font);
+    font-size: 0.55rem;
+    white-space: nowrap;
+    opacity: var(--float-opacity, 0.22);
+    color: var(--float-color, var(--neon-pink));
+    text-shadow: 0 0 6px currentColor;
+    animation: gamer-float var(--float-duration, 9s) ease-in-out var(--float-delay, 0s) infinite alternate;
+}
+
+@keyframes gamer-float {
+    to { transform: translateY(-14px); }
+}
+
+/* Tay cầm neon trang trí — chỉ hiện trên màn hình rộng */
+.gamer-pad {
+    display: none;
+}
+
+@media (min-width: 1000px) {
+    .gamer-pad {
+        display: block;
+        position: fixed;
+        top: 22vh;
+        right: 5vw;
+        width: 230px;
+        z-index: -1;
+        pointer-events: none;
+        text-align: center;
+        animation: gamer-float 4s ease-in-out infinite alternate;
+    }
+
+    .gamer-pad svg {
+        width: 100%;
+        filter: drop-shadow(0 0 10px rgba(255, 79, 216, 0.7));
+    }
+
+    .gamer-pad-caption {
+        margin-top: 8px;
+        font-family: var(--pixel-font);
+        font-size: 0.5rem;
+        letter-spacing: 1px;
+        color: var(--neon-cyan);
+        text-shadow: 0 0 6px currentColor;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gamer-grid,
+    .gamer-float,
+    .gamer-pad,
+    html.gamer .entrance-hint {
+        animation: none;
+    }
+}

@@ -52,6 +52,14 @@
                 if (!param && daysFromTet >= -10 && daysFromTet <= 6) active = "tet";
             }
             if (param === "tet") active = "tet";
+
+            // Theme không theo mùa — xem thử bằng ?theme=<tên>.
+            // everydayTheme: theme dùng ngày thường khi không có mùa lễ nào ("" = giao diện gốc).
+            var everydayThemes = ["gamer"];
+            var everydayTheme = "gamer";
+            if (everydayThemes.indexOf(param) !== -1) active = param;
+            if (!param && !active && everydayTheme) active = everydayTheme;
+
             if (active) document.documentElement.classList.add(active);
         })();
 
@@ -80,7 +88,7 @@
     </script>
 
     <!-- Các thư viện bên ngoài (External Libraries) -->
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;900&family=Qwitcher+Grypen:wght@700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;900&family=Qwitcher+Grypen:wght@700&family=Press+Start+2P&display=swap" rel="stylesheet">
     <!-- integrity: trình duyệt chỉ chạy file nếu nội dung khớp mã băm này — CDN có bị
          chèn mã độc thì file bị chặn. Đổi phiên bản thư viện thì phải tính lại mã băm. -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
@@ -93,6 +101,7 @@
     <link rel="stylesheet" href="css/halloween.css">
     <link rel="stylesheet" href="css/christmas.css">
     <link rel="stylesheet" href="css/tet.css">
+    <link rel="stylesheet" href="css/gamer.css">
 </head>
 
 <body>
