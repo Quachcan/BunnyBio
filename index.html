@@ -18,7 +18,7 @@
     <meta name="theme-color" content="#0a0a0a">
 
     <!-- Có JS thì bật class "js" ngay (trước khi vẽ trang) để CSS ẩn nội dung chờ
-         màn loading. Nếu js/script.js không chạy được (lỗi, bị chặn...) thì sau 4s
+         màn loading. Nếu các file js/ không chạy được (lỗi, bị chặn...) thì sau 4s
          tự gỡ màn loading và hiện trang, thay vì kẹt mãi ở màn đen. -->
     <script>
         document.documentElement.classList.add("js");
@@ -124,7 +124,7 @@
 
         <div class="avatar-wrapper">
             <!-- Intentionally empty: the loading-screen avatar (.entrance-logo)
-                 is this same <img> element — script.js moves it in here once
+                 is this same <img> element — entrance.js moves it in here once
                  loading finishes, instead of swapping to a lookalike copy. -->
             <noscript><img src="images/Avatar.jpg" alt="Bunny Profile"></noscript>
         </div>
@@ -134,7 +134,7 @@
         <!-- Câu tagline dưới avatar — sửa thoải mái -->
         <p class="tagline">sweet face, sly soul</p>
 
-        <!-- Gallery được script.js dựng ở đây từ BIO_CONFIG.galleryPhotos -->
+        <!-- Gallery được js/gallery.js dựng ở đây từ BIO_CONFIG.galleryPhotos -->
 
         <div class="talks-text">TALKS</div>
 
@@ -186,14 +186,29 @@
         </div>
     </div>
 
-    <!-- Phải nằm trước script.js: script gắn sự kiện "chạm vào thỏ" ngay khi chạy -->
+    <!-- Phải nằm trước các script: bunny.js gắn sự kiện "chạm vào thỏ" ngay khi chạy -->
     <div class="bunny-runner"></div>
 
-    <!-- CÁC THƯ VIỆN HIỆU ỨNG JS -->
-    <!-- script.js chạy trước để màn loading không phải chờ CDN; hai thư viện hiệu ứng
-         tải "defer" và được khởi tạo trong DOMContentLoaded. -->
+    <!-- SCRIPT CỦA TRANG — thứ tự quan trọng: file sau dùng biến/hàm của file trước,
+         main.js luôn ở cuối (bắt đầu màn mở đầu khi mọi phần đã dựng xong).
+         Các file này chạy trước để màn loading không phải chờ CDN; hai thư viện hiệu ứng
+         bên dưới tải "defer" và được khởi tạo trong DOMContentLoaded (effects.js). -->
     <script src="js/config.js"></script>
-    <script src="js/script.js"></script>
+    <script src="js/core.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/lightbox.js"></script>
+    <script src="js/gallery.js"></script>
+    <script src="js/avatar.js"></script>
+    <script src="js/entrance.js"></script>
+    <script src="js/themes/halloween.js"></script>
+    <script src="js/themes/christmas.js"></script>
+    <script src="js/themes/tet.js"></script>
+    <script src="js/themes/gamer.js"></script>
+    <script src="js/effects.js"></script>
+    <script src="js/music.js"></script>
+    <script src="js/donate.js"></script>
+    <script src="js/bunny.js"></script>
+    <script src="js/main.js"></script>
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"
             integrity="sha384-0k1dj5tm+KUH/4vkNk/i90XsjDA8Ltmt+ybcrFoH4t0dgv/WZsPpVBnkhcroX8UL" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"

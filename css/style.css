@@ -400,7 +400,7 @@ html:not(.js) #entrance-overlay {
     background-size: 800px 100px;
     image-rendering: pixelated;
     z-index: 10;
-    /* Bấm được: chạm vào thì thỏ nhảy lên (JS mục 12) */
+    /* Bấm được: chạm vào thì thỏ nhảy lên (js/bunny.js) */
     animation: 
         bunny-sprite-anim 1.3s steps(8) infinite,
         bunny-run-across 14s linear infinite;

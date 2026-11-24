@@ -1,5 +1,5 @@
 // js/config.js
-// Những thứ hay thay đổi của bio — sửa ở đây là đủ, không cần đụng script.js.
+// Những thứ hay thay đổi của bio — sửa ở đây là đủ, không cần đụng các file JS khác.
 // Mẹo: ảnh nên được nén (WebP ~100–200KB/ảnh) và xoá EXIF (vị trí GPS) trước khi đưa lên.
 
 const BIO_CONFIG = {
